@@ -187,12 +187,20 @@ nav {
 
 /* Profile Image */
 .profile-image-square {
-  width: 90%;
+  width: 100%;
+  max-width: 380px;
   aspect-ratio: 1/1;
   object-fit: cover;
   border-radius: 30px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 640px) {
+  .profile-image-square {
+    max-width: 300px;
+    border-radius: 24px;
+  }
 }
 
 .profile-image-square:hover {
@@ -210,7 +218,7 @@ nav {
 
 @keyframes typing {
   from {
-    width: 0;
+    width: 50%;
   }
   to {
     width: 100%;
@@ -227,6 +235,15 @@ nav {
 .decorative-element {
   position: absolute;
   opacity: 0.1;
+  display: none;
+  pointer-events: none;
+}
+
+/* Decorative floating icons would crowd small screens, so show on large only */
+@media (min-width: 1024px) {
+  .decorative-element {
+    display: block;
+  }
 }
 
 /* Hover Lift Effect - For Skills and Projects */
@@ -258,13 +275,20 @@ nav {
   .loader-title {
     font-size: 3rem;
   }
-  
+
   .loader-subtitle {
     font-size: 1rem;
   }
-  
-  .heading-font {
-    font-size: 2.5rem !important;
+}
+
+@media (max-width: 400px) {
+  .loader-title {
+    font-size: 2.25rem;
+  }
+
+  .loader-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
   }
 }
 
@@ -353,4 +377,22 @@ html {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* Staggered reveal — used by the skills grid for a subtle cascade */
+.fade-up.delay-1.active { animation-delay: 0.05s; }
+.fade-up.delay-2.active { animation-delay: 0.12s; }
+.fade-up.delay-3.active { animation-delay: 0.19s; }
+.fade-up.delay-4.active { animation-delay: 0.26s; }
+.fade-up.delay-5.active { animation-delay: 0.33s; }
+.fade-up.delay-6.active { animation-delay: 0.40s; }
+
+/* Hide scrollbar while keeping horizontal scroll available (mobile nav) */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

@@ -32,17 +32,17 @@ const Hero = () => {
         <Book size={32} className="text-rose-600" />
       </div>
 
-      <div className="max-w-3xl mx-auto px-8">
-        <div className="space-y-8">
+      <div className="max-w-3xl mx-auto px-6 sm:px-8 w-full">
+        <div className="space-y-7 sm:space-y-8">
           {/* Title - same animation as fade-up but auto-plays */}
           <div className="fade-up active" style={{ animationDelay: '0.2s' }}>
-            <h1 className="text-6xl font-bold text-gray-800 mb-6 w-min">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-800 mb-6 w-min">
               <span className="typing-text pb-3">Hi, I'm <span className='text-amber-600'>Deepika.</span></span>
             </h1>
           </div>
-          
+
           {/* Text paragraphs */}
-          <div className="space-y-5 text-gray-600 leading-relaxed text-lg fade-up active" style={{ animationDelay: '0.5s' }}>
+          <div className="space-y-5 text-gray-600 leading-relaxed text-base sm:text-lg fade-up active" style={{ animationDelay: '0.5s' }}>
             <p>
               I'm a passionate developer who loves crafting clean, user-friendly digital 
               experiences.
@@ -56,13 +56,13 @@ const Hero = () => {
           
           {/* Button */}
           <div className="flex gap-6 pt-4 fade-up active" style={{ animationDelay: '0.8s' }}>
-            <button className="px-8 py-4 border-2 border-amber-600 text-amber-600 font-semibold rounded-2xl hover:bg-amber-50 transition-all duration-300 hover:scale-105">
+            <button className="px-7 sm:px-8 py-3.5 sm:py-4 border-2 border-amber-600 text-amber-600 font-semibold rounded-2xl hover:bg-amber-50 transition-all duration-300 hover:scale-105">
               Download CV
             </button>
           </div>
 
           {/* Social icons */}
-          <div className="flex gap-8 pt-3 pl-3 fade-up active" style={{ animationDelay: '0.8s' }}>
+          <div className="flex gap-6 sm:gap-8 pt-3 pl-1 sm:pl-3 fade-up active" style={{ animationDelay: '0.8s' }}>
             {socialLinks.map((social) => (
               <a
                 key={social.label}

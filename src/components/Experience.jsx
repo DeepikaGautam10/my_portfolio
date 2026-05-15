@@ -5,15 +5,15 @@ const Experience = () => {
   const [activeCompany, setActiveCompany] = useState(0);
 
   return (
-    <section id="experience" className="py-24 px-8">
+    <section id="experience" className="py-16 sm:py-24 px-6 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 fade-up">
-          <h2 className="text-5xl font-bold text-gray-800 mb-6">Experience</h2>
+        <div className="text-center mb-12 sm:mb-16 fade-up">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-800 mb-6">Experience</h2>
         </div>
-        
-        <div className="flex gap-0 max-w-5xl mx-auto fade-up">
+
+        <div className="flex flex-col md:flex-row gap-8 md:gap-0 max-w-5xl mx-auto fade-up">
           {/* Company Sidebar */}
-          <div className="w-56 flex-shrink-0 pr-12 border-r border-amber-200">
+          <div className="w-full md:w-56 flex-shrink-0 md:pr-12 pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-amber-200">
             <div className="space-y-0">
               {experienceData.map((exp, index) => (
                 <button
@@ -34,10 +34,10 @@ const Experience = () => {
           </div>
 
           {/* Experience Details */}
-          <div className="flex-1 pl-12">
-            <div className="min-h-[400px]" key={activeCompany}>
+          <div className="flex-1 md:pl-12">
+            <div className="min-h-[260px] md:min-h-[400px]" key={activeCompany}>
               <div className="mb-8">
-                <h3 className="text-3xl font-bold text-gray-800 mb-2">
+                <h3 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">
                   {experienceData[activeCompany].role}{' '}
                   <span className="text-amber-600">
                     @ {experienceData[activeCompany].company}

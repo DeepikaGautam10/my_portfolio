@@ -1,37 +1,37 @@
 import React from "react";
-import { ExternalLink, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { projectsData } from "../data/projectsData";
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-24 px-8">
+    <section id="projects" className="py-16 sm:py-24 px-6 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 fade-up">
-          <h2 className="text-5xl font-bold text-gray-800 mb-6">My Projects</h2>
+        <div className="text-center mb-12 sm:mb-16 fade-up">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-800 mb-6">My Projects</h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projectsData.map((project, index) => (
             <div
               key={project.title}
-              className="project-card-clean bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 fade-up"
+              className="project-card-clean group bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 fade-up flex flex-col"
               style={{ animationDelay: `${(index % 6) * 0.1}s` }}
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-52 sm:h-56 overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="heading-font text-2xl font-semibold text-gray-800 mb-3">
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="heading-font text-xl sm:text-2xl font-semibold text-gray-800 mb-3">
                   {project.title}
                 </h3>
                 <p className="text-gray-600 mb-4 leading-relaxed">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-4 mt-auto">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
